@@ -257,7 +257,7 @@ const s = StyleSheet.create({
   dateNum: { fontSize: 20, fontWeight: "900", color: colors.white },
   openTitle: { fontSize: 14, fontWeight: "900", color: colors.ink },
   openCourse: { fontSize: 12, color: colors.muted, marginTop: 3 },
-  spots: { padding: 7, backgroundColor: "#EAF3C5", borderRadius: radius.pill },
+  spots: { padding: 7, backgroundColor: colors.limeSoft, borderRadius: radius.pill },
   spotsText: { fontSize: 10, fontWeight: "900", color: colors.forest },
   chips: { flexDirection: "row", gap: 6, marginVertical: 13, flexWrap: "wrap" },
   mutual: {

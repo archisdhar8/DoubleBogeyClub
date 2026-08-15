@@ -70,11 +70,11 @@ export default function RoundDetail() {
     <ScrollView style={s.screen}>
       <View style={s.nav}>
         <Pressable onPress={() => router.back()} style={s.navBtn}>
-          <Ionicons name="chevron-back" size={23} />
+          <Ionicons name="chevron-back" size={23} color={colors.ink} />
         </Pressable>
         <Text style={s.navTitle}>Round details</Text>
         <Pressable onPress={report} style={s.navBtn}>
-          <Ionicons name="ellipsis-horizontal" size={22} />
+          <Ionicons name="ellipsis-horizontal" size={22} color={colors.ink} />
         </Pressable>
       </View>
       <View style={s.content}>
@@ -382,8 +382,8 @@ const s = StyleSheet.create({
     paddingTop: 5,
     borderRadius: 14,
   },
-  under: { backgroundColor: "#DDE9C3" },
-  bad: { backgroundColor: "#F3DDD6", color: colors.danger },
+  under: { backgroundColor: colors.limeSoft, color: colors.lime },
+  bad: { backgroundColor: "#351B16", color: colors.danger },
   help: { fontSize: 11, color: colors.muted, marginTop: 7, marginBottom: 16 },
   holeCard: { marginBottom: 24 },
   holeHead: {

@@ -125,7 +125,7 @@ const s = StyleSheet.create({
     marginTop: 12,
   },
   content: { padding: spacing.lg },
-  joke: { backgroundColor: "#EEF3D5", marginBottom: 24 },
+  joke: { backgroundColor: colors.limeSoft, marginBottom: 24 },
   kicker: {
     fontSize: 9,
     fontWeight: "900",

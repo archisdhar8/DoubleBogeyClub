@@ -1015,7 +1015,7 @@ const s = StyleSheet.create({
   formatActive: {
     borderColor: colors.forest,
     borderWidth: 2,
-    backgroundColor: "#F8FBEF",
+    backgroundColor: colors.surfaceMuted,
   },
   formatIcon: {
     width: 42,
@@ -1055,7 +1055,7 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.line,
   },
-  playerActive: { borderColor: "#9CB833", backgroundColor: "#F8FBEF" },
+  playerActive: { borderColor: colors.lime, backgroundColor: colors.limeSoft },
   playerName: { fontSize: 13, fontWeight: "900", color: colors.ink },
   playerMeta: { fontSize: 10, color: colors.muted, marginTop: 3 },
   selectCircle: {
@@ -1138,7 +1138,7 @@ const s = StyleSheet.create({
     marginTop: 4,
   },
   prizeRow: { gap: 7, paddingRight: 16 },
-  summary: { backgroundColor: "#E5E8DC" },
+  summary: { backgroundColor: colors.cardRaised },
   summaryTop: { flexDirection: "row", alignItems: "center", gap: 10 },
   summaryIcon: {
     width: 43,

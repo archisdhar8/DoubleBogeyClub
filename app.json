@@ -6,13 +6,17 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Double Bogey Club uses your location to show live golf yardages and track your round.",
+        "NSMotionUsageDescription": "Double Bogey Club uses motion signals to suggest shots while the active round screen is open."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#050806",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -22,6 +26,22 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": ["expo-router", "expo-image-picker"]
+    "plugins": [
+      "expo-router",
+      "expo-image-picker",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Double Bogey Club to use your location for live golf yardages and shot tracking."
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Allow Double Bogey Club to use motion signals to suggest shots during an active round."
+        }
+      ],
+      "expo-secure-store"
+    ]
   }
 }
