@@ -19,7 +19,7 @@ export default function Recap() {
     <ScrollView style={s.screen} contentContainerStyle={s.page}>
       <View style={s.top}>
         <Pressable onPress={() => router.back()} style={s.close}>
-          <Ionicons name="close" size={22} />
+          <Ionicons name="close" size={22} color={colors.ink} />
         </Pressable>
         <Text style={s.kicker}>WEEKLY CLUBHOUSE RECAP</Text>
         <Text style={s.title}>A week of highs,{`\n`}mostly highs.</Text>

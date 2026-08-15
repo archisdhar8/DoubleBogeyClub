@@ -62,7 +62,7 @@ export default function Onboarding() {
             <Chip label="Riding" />
           </View>
           <View style={s.note}>
-            <Ionicons name="shield-checkmark" size={20} color={colors.forest} />
+            <Ionicons name="shield-checkmark" size={20} color={colors.lime} />
             <Text style={s.noteText}>
               Your exact age and future tee times stay private.
             </Text>
@@ -99,7 +99,7 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  logo: { fontSize: 18, fontWeight: "900", color: colors.forest },
+  logo: { fontSize: 18, fontWeight: "900", color: colors.ink },
   title: {
     fontSize: 38,
     lineHeight: 42,
@@ -117,7 +117,7 @@ const s = StyleSheet.create({
   hero: {
     height: 190,
     borderRadius: radius.lg,
-    backgroundColor: "#DCE8D4",
+    backgroundColor: colors.limeSoft,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 28,
@@ -127,7 +127,7 @@ const s = StyleSheet.create({
   heroText: {
     fontSize: 17,
     fontWeight: "800",
-    color: colors.forest,
+    color: colors.lime,
     marginTop: 14,
     textAlign: "center",
   },

@@ -288,7 +288,7 @@ const s = StyleSheet.create({
     flexDirection: "row",
     gap: 5,
     alignItems: "center",
-    backgroundColor: "#EAF3C5",
+    backgroundColor: colors.limeSoft,
     paddingHorizontal: 10,
     paddingVertical: 7,
     borderRadius: radius.pill,

@@ -7,7 +7,9 @@ import React, {
   useState,
 } from "react";
 import { seedRounds } from "../data";
+import { socialRepository } from "../repositories/social-repository";
 import { Comment, FeedbackMode, ReactionType, Round } from "../types";
+import { useAuth } from "./auth-context";
 type Privacy = {
   visibility: boolean;
   discoverable: boolean;
@@ -50,6 +52,7 @@ const update = (
   );
 };
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const { session, configured } = useAuth();
   const [rounds, setRounds] = useState(seedRounds);
   const [requestedIds, setRequestedIds] = useState<string[]>([]);
   const [privacy, setPrivacy] = useState(defaults);
@@ -59,13 +62,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       .then((v) => setOnboardingDone(v === "yes"))
       .catch(() => setOnboardingDone(false));
   }, []);
+  useEffect(() => {
+    if (!configured || !session) return;
+    const refresh = () => socialRepository.loadRounds()
+      .then((remote) => {
+        if (!remote.length) return;
+        setRounds((current) => {
+          const remoteIds = new Set(remote.map((round) => round.id));
+          return [...remote, ...current.filter((round) => !remoteIds.has(round.id))];
+        });
+      })
+      .catch(() => undefined);
+    refresh();
+    return socialRepository.subscribeToFeed(refresh);
+  }, [configured, session]);
   const completeOnboarding = () => {
     setOnboardingDone(true);
     AsyncStorage.setItem("dbc-onboarded", "yes").catch(() => {});
   };
   const react = (id: string, type: ReactionType, hole?: number) =>
     setRounds((rs) =>
-      rs.map((r) => {
+      {
+        const next = rs.map((r) => {
         if (r.id !== id) return r;
         if (hole)
           return {
@@ -77,7 +95,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             ),
           };
         return { ...r, reactions: update(r.reactions, type) };
-      }),
+        });
+        const changed = next.find((round) => round.id === id);
+        const reaction = hole
+          ? changed?.holes.find((item) => item.hole === hole)?.reactions?.find((item) => item.type === type)
+          : changed?.reactions.find((item) => item.type === type);
+        socialRepository.addReaction(id, type, Boolean(reaction?.reacted), hole).catch(() => undefined);
+        return next;
+      },
     );
   const addComment = (id: string, text: string, hole?: number) =>
     setRounds((rs) =>
@@ -96,7 +121,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           createdAt: "Now",
           hole,
         };
-        return hole
+        const next = hole
           ? {
               ...r,
               holes: r.holes.map((h) =>
@@ -106,12 +131,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               ),
             }
           : { ...r, comments: [...r.comments, c] };
+        socialRepository.addComment(id, c).catch(() => undefined);
+        return next;
       }),
     );
   const value = useMemo(
     () => ({
       rounds,
-      publishRound: (r: Round) => setRounds((x) => [r, ...x]),
+      publishRound: (r: Round) => {
+        setRounds((x) => [r, ...x.filter((item) => item.id !== r.id)]);
+        socialRepository.upsertRound(r, r.feedbackMode !== "Private").catch(() => undefined);
+      },
       react,
       addComment,
       requestedIds,

@@ -53,6 +53,20 @@ export type Round = {
   imageUri?: string;
   invitedFriendIds?: string[];
   openSpots?: number;
+  gpsSessionId?: string;
+  metrics?: {
+    putts: number;
+    fairwaysHit: number;
+    fairwaysEligible: number;
+    gir: number;
+    trackedShots: number;
+  };
+  matchSummary?: {
+    format: string;
+    stakePoints: number;
+    prize: string;
+    players: string[];
+  };
 };
 export type Club = {
   id: string;
@@ -97,7 +111,7 @@ export type WeeklyRecap = {
   funniest: string;
   upcoming: string;
 };
-export type FriendlyGameFormat = "Match Play" | "Skins" | "Nassau" | "Wolf";
+export type FriendlyGameFormat = "Stroke Play" | "Match Play" | "Skins" | "Nassau" | "Wolf";
 export type FriendlyMatch = {
   id: string;
   courseId: string;

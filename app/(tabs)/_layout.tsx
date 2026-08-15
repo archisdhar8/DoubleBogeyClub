@@ -5,7 +5,8 @@ import { Platform } from "react-native";
 import { colors } from "../../src/theme";
 const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
   index: "home",
-  play: "add-circle",
+  golf: "golf",
+  play: "game-controller",
   discover: "compass",
   clubs: "people",
   profile: "person",
@@ -47,13 +48,14 @@ export default function TabsLayout() {
                 : (`${icons[String(route.name)]}-outline` as keyof typeof Ionicons.glyphMap)
             }
             color={color}
-            size={route.name === "play" ? 28 : size}
+            size={route.name === "golf" ? 27 : size}
           />
         ),
       })}
     >
       <Tabs.Screen name="index" options={{ title: "Home" }} />
-      <Tabs.Screen name="play" options={{ title: "Play" }} />
+      <Tabs.Screen name="golf" options={{ title: "Golf" }} />
+      <Tabs.Screen name="play" options={{ title: "Friendly Match", href: null }} />
       <Tabs.Screen name="discover" options={{ title: "Discover" }} />
       <Tabs.Screen name="clubs" options={{ title: "Clubs" }} />
       <Tabs.Screen name="profile" options={{ title: "Profile" }} />
